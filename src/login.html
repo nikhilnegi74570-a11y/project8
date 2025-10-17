@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glassmorphism Sign Up</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url('https://codingstella.com/wp-content/uploads/2024/01/download-7.jpeg') no-repeat center center/cover;
+    }
+
+    .login-box {
+      position: relative;
+      width: 400px;
+      padding: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fff;
+      transition: all 0.4s ease;
+    }
+
+    .login-box:hover {
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+      color: #fff;
+    }
+
+    .input-box {
+      position: relative;
+      width: 100%;
+      margin: 25px 0;
+      border-bottom: 1px solid #fff;
+    }
+
+    .input-box label {
+      position: absolute;
+      top: 50%;
+      left: 5px;
+      transform: translateY(-50%);
+      color: #fff;
+      pointer-events: none;
+      transition: 0.5s;
+    }
+
+    .input-box input:focus ~ label,
+    .input-box input:valid ~ label {
+      top: -5px;
+      font-size: 0.9em;
+      color: #ffb300;
+    }
+
+    .input-box input {
+      width: 100%;
+      height: 50px;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 1em;
+      color: #fff;
+      padding: 0 35px 0 5px;
+    }
+
+    .input-box .icon {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #fff;
+      font-size: 1.2em;
+    }
+
+    .role-selection {
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .role-selection label {
+      margin: 0 10px;
+      color: #fff;
+    }
+
+    .role-selection input {
+      margin-right: 5px;
+      accent-color: #ffb300;
+    }
+
+    .remember-forgot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9em;
+      margin: -10px 0 20px;
+    }
+
+    .remember-forgot label {
+      display: flex;
+      align-items: center;
+    }
+
+    .remember-forgot input {
+      margin-right: 5px;
+      accent-color: #ffb300;
+    }
+
+    .remember-forgot a {
+      color: #fff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .remember-forgot a:hover {
+      color: #ffb300;
+      text-decoration: underline;
+    }
+
+    button {
+      width: 100%;
+      height: 45px;
+      border: none;
+      border-radius: 30px;
+      background: #fff;
+      color: #000;
+      font-size: 1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ffb300;
+      color: #fff;
+    }
+
+    .register-link {
+      text-align: center;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+
+    .register-link a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .register-link a:hover {
+      color: #ffb300;
+      text-decoration: underline;
+    }
+
+    .register-form {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        width: 90%;
+        padding: 30px;
+      }
+
+      h2 {
+        font-size: 1.7em;
+      }
+
+      .input-box {
+        margin: 20px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-box">
+    <form id="loginForm" class="login-form">
+      <h2>Login</h2>
+
+      <div class="role-selection">
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="teacher"> Teacher</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+        <input type="email" id="email" required>
+        <label>Email</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+        <input type="password" id="password" required>
+        <label>Password</label>
+      </div>
+
+      <div class="remember-forgot">
+        <label><input type="checkbox">Remember me</label>
+        <a href="#">Forgot Password?</a>
+      </div>
+
+      <button type="submit">Login</button>
+
+      <div class="register-link">
+        <p>Don't have an account? <a href="#" id="registerBtn">Create Account</a></p>
+      </div>
+    </form>
+
+    <form id="registerForm" class="register-form">
+      <h2>Create Account</h2>
+
+      <div class="role-selection">
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="teacher"> Teacher</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon"><ion-icon name="person"></ion-icon></span>
+        <input type="text" id="name" required>
+        <label>Name</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon"><ion-icon name="mail"></ion-icon></span>
+        <input type="email" id="regEmail" required>
+        <label>Email</label>
+      </div>
+
+      <div class="input-box">
+        <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+        <input type="password" id="regPassword" required>
+        <label>Password</label>
+      </div>
+
+      <button type="submit">Create Account</button>
+
+      <div class="register-link">
+        <p>Already have an account? <a href="#" id="loginBtn">Login</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Toggle between login and register forms
+    document.getElementById('registerBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+    });
+
+    document.getElementById('loginBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+    });
+
+    // When Login form is submitted
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userRole', role);
+      alert("Login Successful!");
+      if (role === 'teacher') {
+        window.location.href = "teacher-modes.html";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    // When Register form is submitted
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const role = document.querySelector('input[name="role"]:checked').value;
+      localStorage.setItem('isLoggedIn', 'true');
+      localStorage.setItem('userRole', role);
+      alert("Account Created Successfully!");
+      if (role === 'teacher') {
+        window.location.href = "teacher-modes.html";
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+  </script>
+</body>
+</html>

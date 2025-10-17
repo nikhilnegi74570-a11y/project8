@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet-in-a-Box - Offline Knowledge System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Internet-in-a-Box</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="bookmarks.html">Bookmarks</a></li>
+                <li id="teacher-link" style="display: none;"><a href="teacher-modes.html">Teacher Modes</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </nav>
+        <div id="search-bar">
+            <input type="text" id="search-input" placeholder="Search knowledge base...">
+            <button id="search-btn">Search</button>
+            <a href="#" id="logout-btn" class="login-link" style="display: none;">Logout</a>
+        </div>
+    </header>
+    <main>
+        <div class="container-grid">
+            <div class="card" id="wikipedia">
+                <div class="card-header">
+                    <img src="logos/wikipedia-logo.png" alt="Wikipedia Logo" class="logo">
+                    <h2>Wikipedia</h2>
+                    <button class="bookmark-btn" data-title="Wikipedia" data-url="index.html#wikipedia">🔖</button>
+                </div>
+                <p>Thousands of offline Wikipedia articles on various topics.</p>
+                <ul>
+                    <li><a href="content/wikipedia/artificial-intelligence.html">Artificial Intelligence</a> <button class="bookmark-btn" data-title="Artificial Intelligence" data-url="content/wikipedia/artificial-intelligence.html">🔖</button></li>
+                    <li><a href="content/wikipedia/history-of-computing.html">History of Computing</a> <button class="bookmark-btn" data-title="History of Computing" data-url="content/wikipedia/history-of-computing.html">🔖</button></li>
+                    <li><a href="content/wikipedia/quantum-physics.html">Quantum Physics</a> <button class="bookmark-btn" data-title="Quantum Physics" data-url="content/wikipedia/quantum-physics.html">🔖</button></li>
+                    <li><a href="content/wikipedia/world-war-ii.html">World War II</a> <button class="bookmark-btn" data-title="World War II" data-url="content/wikipedia/world-war-ii.html">🔖</button></li>
+                    <li><a href="content/wikipedia/climate-change.html">Climate Change</a> <button class="bookmark-btn" data-title="Climate Change" data-url="content/wikipedia/climate-change.html">🔖</button></li>
+                    <!-- Add more links as needed -->
+                </ul>
+            </div>
+            <div class="card" id="programming">
+                <div class="card-header">
+                    <img src="logos/programming-logo.png" alt="Programming Logo" class="logo">
+                    <h2>Programming</h2>
+                    <button class="bookmark-btn" data-title="Programming" data-url="index.html#programming">🔖</button>
+                </div>
+                <p>Documentation, tutorials, and references for various programming languages.</p>
+                <ul>
+                    <li><a href="content/programming/python-basics.html">Python Basics</a> <button class="bookmark-btn" data-title="Python Basics" data-url="content/programming/python-basics.html">🔖</button></li>
+                    <li><a href="content/programming/javascript-fundamentals.html">JavaScript Fundamentals</a> <button class="bookmark-btn" data-title="JavaScript Fundamentals" data-url="content/programming/javascript-fundamentals.html">🔖</button></li>
+                    <li><a href="content/programming/java-oop.html">Java OOP</a> <button class="bookmark-btn" data-title="Java OOP" data-url="content/programming/java-oop.html">🔖</button></li>
+                    <li><a href="content/programming/c-plus-plus-pointers.html">C++ Pointers</a> <button class="bookmark-btn" data-title="C++ Pointers" data-url="content/programming/c-plus-plus-pointers.html">🔖</button></li>
+                    <li><a href="content/programming/sql-queries.html">SQL Queries</a> <button class="bookmark-btn" data-title="SQL Queries" data-url="content/programming/sql-queries.html">🔖</button></li>
+                    <!-- Add more links as needed -->
+                </ul>
+            </div>
+            <div class="card" id="science">
+                <div class="card-header">
+                    <img src="logos/science-logo.png" alt="Science Logo" class="logo">
+                    <h2>Science</h2>
+                    <button class="bookmark-btn" data-title="Science" data-url="index.html#science">🔖</button>
+                </div>
+                <p>Scientific knowledge, formulas, and educational content.</p>
+                <ul>
+                    <li><a href="content/science/newton-laws.html">Newton's Laws</a> <button class="bookmark-btn" data-title="Newton's Laws" data-url="content/science/newton-laws.html">🔖</button></li>
+                    <li><a href="content/science/periodic-table.html">Periodic Table</a> <button class="bookmark-btn" data-title="Periodic Table" data-url="content/science/periodic-table.html">🔖</button></li>
+                    <li><a href="content/science/dna-structure.html">DNA Structure</a> <button class="bookmark-btn" data-title="DNA Structure" data-url="content/science/dna-structure.html">🔖</button></li>
+                    <li><a href="content/science/thermodynamics.html">Thermodynamics</a> <button class="bookmark-btn" data-title="Thermodynamics" data-url="content/science/thermodynamics.html">🔖</button></li>
+                    <li><a href="content/science/evolution-theory.html">Evolution Theory</a> <button class="bookmark-btn" data-title="Evolution Theory" data-url="content/science/evolution-theory.html">🔖</button></li>
+                    <!-- Add more links as needed -->
+                </ul>
+            </div>
+            <div class="card" id="mathematical">
+                <div class="card-header">
+                    <img src="logos/math-logo.png" alt="Mathematical Logo" class="logo">
+                    <h2>Mathematical</h2>
+                    <button class="bookmark-btn" data-title="Mathematical" data-url="index.html#mathematical">🔖</button>
+                </div>
+                <p>Mathematical concepts, formulas, and problems.</p>
+                <ul>
+                    <li><a href="content/mathematical/algebra-basics.html">Algebra Basics</a> <button class="bookmark-btn" data-title="Algebra Basics" data-url="content/mathematical/algebra-basics.html">🔖</button></li>
+                    <li><a href="content/mathematical/calculus-derivatives.html">Calculus Derivatives</a> <button class="bookmark-btn" data-title="Calculus Derivatives" data-url="content/mathematical/calculus-derivatives.html">🔖</button></li>
+                    <li><a href="content/mathematical/geometry-theorems.html">Geometry Theorems</a> <button class="bookmark-btn" data-title="Geometry Theorems" data-url="content/mathematical/geometry-theorems.html">🔖</button></li>
+                    <li><a href="content/mathematical/statistics-probability.html">Statistics and Probability</a> <button class="bookmark-btn" data-title="Statistics and Probability" data-url="content/mathematical/statistics-probability.html">🔖</button></li>
+                    <li><a href="content/mathematical/trigonometry.html">Trigonometry</a> <button class="bookmark-btn" data-title="Trigonometry" data-url="content/mathematical/trigonometry.html">🔖</button></li>
+                    <!-- Add more links as needed -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check login status on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            const logoutBtn = document.getElementById('logout-btn');
+            const teacherLink = document.getElementById('teacher-link');
+
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+            } else {
+                logoutBtn.style.display = 'inline-block';
+                if (userRole === 'teacher') {
+                    teacherLink.style.display = 'block';
+                }
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userRole');
+            window.location.href = 'login.html';
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

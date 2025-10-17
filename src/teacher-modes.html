@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Modes - Internet-in-a-Box</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Teacher Modes</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="bookmarks.html">Bookmarks</a></li>
+                <li><a href="teacher-modes.html">Teacher Modes</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </nav>
+        <div id="search-bar">
+            <a href="#" id="logout-btn" class="login-link" style="display: none;">Logout</a>
+        </div>
+    </header>
+    <main>
+        <section>
+            <h2>Teacher Resources</h2>
+            <p>Interactive modes and lesson plans for educators.</p>
+            <ul>
+                <li><a href="content/teacher/lesson-plan-algebra.html">Algebra Lesson Plan</a></li>
+                <li><a href="content/teacher/interactive-quiz-science.html">Interactive Science Quiz</a></li>
+                <li><a href="content/teacher/programming-tutorial.html">Programming Tutorial Mode</a></li>
+                <li><a href="content/teacher/math-problem-sets.html">Math Problem Sets</a></li>
+                <!-- Add more as needed -->
+            </ul>
+        </section>
+        <section id="upload-section">
+            <h2>Upload Content (Online Mode)</h2>
+            <p>Upload your own content, notes, or resources when connected to the internet.</p>
+            <form id="upload-form">
+                <div>
+                    <label for="content-title">Title:</label>
+                    <input type="text" id="content-title" required>
+                </div>
+                <div>
+                    <label for="content-category">Category:</label>
+                    <select id="content-category" required>
+                        <option value="">Select Category</option>
+                        <option value="wikipedia">Wikipedia</option>
+                        <option value="programming">Programming</option>
+                        <option value="science">Science</option>
+                        <option value="mathematical">Mathematical</option>
+                        <option value="teacher">Teacher Resources</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="content-file">File:</label>
+                    <input type="file" id="content-file" accept=".html,.txt,.pdf,.doc,.docx" required>
+                </div>
+                <div>
+                    <label for="content-notes">Notes (optional):</label>
+                    <textarea id="content-notes" rows="4"></textarea>
+                </div>
+                <button type="submit">Upload Content</button>
+            </form>
+            <div id="upload-status"></div>
+        </section>
+    </main>
+
+    <script>
+        // Check login status and role on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const userRole = localStorage.getItem('userRole');
+            const logoutBtn = document.getElementById('logout-btn');
+
+            if (!isLoggedIn || isLoggedIn !== 'true') {
+                window.location.href = 'login.html';
+            } else if (userRole !== 'teacher') {
+                alert('Access denied. Only teachers can access this page.');
+                window.location.href = 'index.html';
+            } else {
+                logoutBtn.style.display = 'inline-block';
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userRole');
+            window.location.href = 'login.html';
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

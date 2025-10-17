@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Videos - Internet-in-a-Box</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Educational Videos</h1>
+        <button id="theme-toggle">🌙</button>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="bookmarks.html">Bookmarks</a></li>
+                <li><a href="teacher-modes.html">Teacher Modes</a></li>
+                <li><a href="videos.html">Videos</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Educational Videos</h2>
+            <p>Watch and download educational videos. Upload new videos when online.</p>
+            <div class="video-list">
+                <div class="video-item">
+                    <h3>Introduction to Programming</h3>
+                    <video controls>
+                        <source src="videos/intro-programming.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/intro-programming.mp4" download>Download</a>
+                </div>
+                <div class="video-item">
+                    <h3>Basic Algebra Concepts</h3>
+                    <video controls>
+                        <source src="videos/basic-algebra.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/basic-algebra.mp4" download>Download</a>
+                </div>
+                <div class="video-item">
+                    <h3>History of the Internet</h3>
+                    <video controls>
+                        <source src="videos/history-internet.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/history-internet.mp4" download>Download</a>
+                </div>
+                <div class="video-item">
+                    <h3>Quantum Physics Explained</h3>
+                    <video controls>
+                        <source src="videos/quantum-physics.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/quantum-physics.mp4" download>Download</a>
+                </div>
+                <div class="video-item">
+                    <h3>Web Development Basics</h3>
+                    <video controls>
+                        <source src="videos/web-dev-basics.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/web-dev-basics.mp4" download>Download</a>
+                </div>
+                <div class="video-item">
+                    <h3>Ecology and Environment</h3>
+                    <video controls>
+                        <source src="videos/ecology-environment.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <a href="videos/ecology-environment.mp4" download>Download</a>
+                </div>
+            </div>
+        </section>
+        <section id="upload-video-section">
+            <h2>Upload Video (Online Mode)</h2>
+            <p>Upload your own educational videos when connected to the internet.</p>
+            <form id="upload-video-form">
+                <div>
+                    <label for="video-title">Title:</label>
+                    <select id="video-title" required>
+                        <option value="">Select Video Title</option>
+                        <option value="intro-programming">Introduction to Programming</option>
+                        <option value="basic-algebra">Basic Algebra Concepts</option>
+                        <option value="history-internet">History of the Internet</option>
+                        <option value="quantum-physics">Quantum Physics Explained</option>
+                        <option value="web-dev-basics">Web Development Basics</option>
+                        <option value="ecology-environment">Ecology and Environment</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="video-file">Video File:</label>
+                    <input type="file" id="video-file" accept="video/*" required>
+                </div>
+                <div>
+                    <label for="video-notes">Notes (optional):</label>
+                    <textarea id="video-notes" rows="3"></textarea>
+                </div>
+                <button type="submit">Upload Video</button>
+            </form>
+            <div id="upload-video-status"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

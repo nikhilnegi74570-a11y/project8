@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Science Quiz - Teacher Modes</title>
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Interactive Science Quiz</h1>
+        <nav>
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../bookmarks.html">Bookmarks</a></li>
+                <li><a href="../../teacher-modes.html">Teacher Modes</a></li>
+                <li><a href="../../videos.html">Videos</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <h2>Quiz: Newton's Laws</h2>
+            <p>What is Newton's first law?</p>
+            <form id="quiz-form">
+                <input type="radio" name="q1" value="a"> An object at rest stays at rest<br>
+                <input type="radio" name="q1" value="b"> Force equals mass times acceleration<br>
+                <input type="radio" name="q1" value="c"> For every action, there is an equal reaction<br>
+                <button type="button" onclick="checkAnswer()">Submit</button>
+            </form>
+            <p id="result"></p>
+            <button class="bookmark-btn" data-title="Interactive Science Quiz" data-url="content/teacher/interactive-quiz-science.html">Bookmark</button>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2023 Internet-in-a-Box. Offline Knowledge System.</p>
+    </footer>
+    <script>
+        function checkAnswer() {
+            const answer = document.querySelector('input[name="q1"]:checked').value;
+            const result = document.getElementById('result');
+            if (answer === 'a') {
+                result.textContent = 'Correct!';
+            } else {
+                result.textContent = 'Incorrect. Try again.';
+            }
+        }
+    </script>
+    <script src="../../script.js"></script>
+</body>
+</html>
